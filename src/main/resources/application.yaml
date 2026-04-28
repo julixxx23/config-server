@@ -1,0 +1,27 @@
+server:
+  port: ${SERVER_PORT}
+
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: local
+  config:
+    import: optional:file:.env[.properties]
+  security:
+    user:
+      name: ${CONFIG_ADMIN_USER}
+      password: ${CONFIG_ADMIN_PASSWORD}
+  cloud:
+    config:
+      server:
+        git:
+          uri: ${CONFIG_GIT_URI}
+          default-label: main
+          clone-on-start: true
+        vault:
+          host: ${VAULT_HOST}
+          port: ${VAULT_PORT}
+          scheme: http
+          authentication: TOKEN
+          token: ${VAULT_TOKEN}
